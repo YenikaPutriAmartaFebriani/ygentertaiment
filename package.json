@@ -1,21 +1,27 @@
 {
-  "name": "project",
-  "version": "0.1.0",
-  "private": true,
+  "name": "utscopy",
+  "version": "1.0.4",
+  "type":"module",
+  "main": "index.js",
+  "private": false,
+  "exports":{
+    ".": {
+      "import": "./index.js"
+    }
+  },
+  "files": [
+    "components", "index.js", "page.js"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "next lint"
   },
   "dependencies": {
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "next": "15.5.4"
-  },
-  "devDependencies": {
-    "eslint": "^9",
-    "eslint-config-next": "15.5.4",
-    "@eslint/eslintrc": "^3"
+    "next": "^15.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "styled-components": "^6.1.13"
   }
 }
