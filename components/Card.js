@@ -1,6 +1,7 @@
 'use client';
 
 import styled from 'styled-components';
+import PropTypes from 'prop-types';
 import Button from './Button';
 
 /* ================= CONTAINER ================= */
@@ -134,31 +135,15 @@ export default function Card({
   imageUrl,
   footerText,
   badgeText,
-
-  /* ===== NEW PROPS (AMAN) ===== */
-  profileImage,
-  bioData,
-  imageSrc,
-  priceText,
-  buttonLabel,
-  onButtonClick = () => {},
 }) {
-
-  /* ===== PROFILE ===== */
+  /* ===== BASIC / PROFILE ===== */
   if (variant === 'basic') {
-    const defaultBio = [
-      { label: 'Email', value: 'yhs@email.com' },
-      { label: 'Telepon', value: '0812-3456-7890' },
-      { label: 'Alamat', value: 'Surabaya' },
-      { label: 'Status', value: 'Aktif' },
-    ];
-
     return (
       <CardContainer>
         <ProfileWrapper>
           <ProfileImage
             src={
-              profileImage ??
+              imageUrl ??
               'https://media.zcreators.id/crop/0x0:0x0/x/photo/p2/97/2024/01/23/yang-hyun-suk-978405988.jpg'
             }
           />
@@ -166,19 +151,17 @@ export default function Card({
           <ProfileRole>{content}</ProfileRole>
 
           <BioList>
-            {(bioData ?? defaultBio).map((item, index) => (
-              <BioItem key={index}>
-                <span>{item.label}</span>
-                <span>{item.value}</span>
-              </BioItem>
-            ))}
+            <BioItem><span>Email</span><span>yhs@email.com</span></BioItem>
+            <BioItem><span>Telepon</span><span>0812-3456-7890</span></BioItem>
+            <BioItem><span>Alamat</span><span>Surabaya</span></BioItem>
+            <BioItem><span>Status</span><span>Aktif</span></BioItem>
           </BioList>
         </ProfileWrapper>
       </CardContainer>
     );
   }
 
-  /* ===== LOGIN ===== */
+  /* ===== FEATURED / LOGIN ===== */
   if (variant === 'featured') {
     return (
       <CardContainer>
@@ -186,12 +169,8 @@ export default function Card({
           <LoginTitle>{title}</LoginTitle>
           <Input placeholder="Email" />
           <Input type="password" placeholder="Password" />
-          <Button
-            variant="primary"
-            style={{ width: '100%' }}
-            onClick={onButtonClick}
-          >
-            {buttonLabel ?? 'Login'}
+          <Button variant="primary" style={{ width: '100%' }}>
+            Login
           </Button>
         </LoginWrapper>
       </CardContainer>
@@ -204,7 +183,7 @@ export default function Card({
       <CardContainer>
         <CardImage
           src={
-            imageSrc ??
+            imageUrl ??
             'https://img.era.id/mHAIL0nV-JsK2GBVfNKEOxdSAj3AUgIvThE38LKX9cM/rs:fill:1280:720/g:sm/bG9jYWw6Ly8vcHVibGlzaGVycy8zODY5MS8yMDIwMDkyMzE1MDUtbWFpbi5qcGVn.jpg'
           }
         />
@@ -221,10 +200,9 @@ export default function Card({
   return (
     <CardContainer>
       {badgeText && <CardBadge>{badgeText}</CardBadge>}
-
       <CardImage
         src={
-          imageSrc ??
+          imageUrl ??
           'https://image.koreaboo.com/2024/10/GaeJp3FbEAA_cRv-925x520.jpg'
         }
       />
@@ -233,18 +211,22 @@ export default function Card({
         <CardTitle>{title}</CardTitle>
         <CardText>{content}</CardText>
 
-        <ProductPrice>
-          {priceText ?? 'Rp 400.000-750.000'}
-        </ProductPrice>
+        <ProductPrice>Rp 400.000-750.000</ProductPrice>
 
-        <Button
-          variant="primary"
-          style={{ width: '100%' }}
-          onClick={onButtonClick}
-        >
-          {buttonLabel ?? 'Beli Sekarang'}
+        <Button variant="primary" style={{ width: '100%' }}>
+          Beli Sekarang
         </Button>
       </ProductWrapper>
     </CardContainer>
   );
 }
+
+/* ================= PROPS VALIDATION ================= */
+Card.propTypes = {
+  title: PropTypes.string.isRequired,
+  content: PropTypes.string,
+  variant: PropTypes.oneOf(['basic', 'featured', 'image', 'product']),
+  imageUrl: PropTypes.string,
+  footerText: PropTypes.string,
+  badgeText: PropTypes.string,
+};

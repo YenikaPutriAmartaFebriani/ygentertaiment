@@ -1,35 +1,37 @@
 'use client';
 
 import styled from 'styled-components';
+import PropTypes from 'prop-types';
 
-/* WRAPPER */
+/* ================= WRAPPER ================= */
 const FooterWrapper = styled.footer`
-  background: ${({ variant }) =>
-    variant === 'simple'
+  background: ${({ $variant }) =>
+    $variant === 'simple'
       ? '#f9fafb'
-      : variant === 'social'
+      : $variant === 'social'
       ? '#111827'
-      : variant === 'darkSplit'
+      : $variant === 'darkSplit'
       ? '#020617'
       : '#212529'};
-  color: ${({ variant }) => (variant === 'simple' ? '#111827' : 'white')};
-  padding: ${({ variant }) => (variant === 'simple' ? '16px 24px' : '60px 20px')};
+  color: ${({ $variant }) => ($variant === 'simple' ? '#111827' : 'white')};
+  padding: ${({ $variant }) =>
+    $variant === 'simple' ? '16px 24px' : '60px 20px'};
 `;
 
-/* CONTAINER */
+/* ================= CONTAINER ================= */
 const Container = styled.div`
   max-width: 1200px;
   margin: auto;
 `;
 
-/* GRID DEFAULT */
+/* ================= GRID ================= */
 const Grid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 40px;
 `;
 
-/* DARK SPLIT LAYOUT */
+/* ================= DARK SPLIT ================= */
 const SplitLayout = styled.div`
   display: grid;
   grid-template-columns: 1.5fr 1fr;
@@ -40,6 +42,7 @@ const SplitLayout = styled.div`
   }
 `;
 
+/* ================= TEXT ================= */
 const Title = styled.h4`
   margin-bottom: 16px;
   color: #6366f1;
@@ -62,7 +65,7 @@ const Link = styled.a`
   }
 `;
 
-/* SOCIAL */
+/* ================= SOCIAL ================= */
 const SocialRow = styled.div`
   display: flex;
   gap: 16px;
@@ -81,7 +84,7 @@ const SocialIcon = styled.span`
   }
 `;
 
-/* NEWSLETTER FORM */
+/* ================= NEWSLETTER ================= */
 const NewsletterBox = styled.div`
   background: #020617;
   border: 1px solid #1e293b;
@@ -120,10 +123,11 @@ const Copyright = styled.div`
   opacity: 0.6;
 `;
 
+/* ================= COMPONENT ================= */
 export default function Footer({
   variant = 'default',
 
-  /* ===== NEW PROPS ===== */
+  /* PROPS */
   brandName = 'Design System',
   description = (
     <>
@@ -137,10 +141,10 @@ export default function Footer({
   newsletterPlaceholder = 'Masukkan email anda',
   onSubscribe = () => {},
 }) {
-  /* VARIAN SIMPLE */
+  /* ===== VARIANT: SIMPLE ===== */
   if (variant === 'simple') {
     return (
-      <FooterWrapper variant="simple">
+      <FooterWrapper $variant="simple">
         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
           <span>© {year} {brandName}</span>
           <span>🌐</span>
@@ -149,10 +153,10 @@ export default function Footer({
     );
   }
 
-  /* VARIAN DARK SPLIT */
+  /* ===== VARIANT: DARK SPLIT ===== */
   if (variant === 'darkSplit') {
     return (
-      <FooterWrapper variant="darkSplit">
+      <FooterWrapper $variant="darkSplit">
         <Container>
           <SplitLayout>
             <div>
@@ -181,9 +185,9 @@ export default function Footer({
     );
   }
 
-  /* VARIAN DEFAULT & SOCIAL */
+  /* ===== VARIANT: DEFAULT & SOCIAL ===== */
   return (
-    <FooterWrapper variant={variant}>
+    <FooterWrapper $variant={variant}>
       <Container>
         <Grid>
           <div>
@@ -214,3 +218,15 @@ export default function Footer({
     </FooterWrapper>
   );
 }
+
+/* ================= PROPS VALIDATION ================= */
+Footer.propTypes = {
+  variant: PropTypes.oneOf(['default', 'simple', 'social', 'darkSplit']),
+  brandName: PropTypes.string,
+  description: PropTypes.node,
+  year: PropTypes.number,
+  links: PropTypes.arrayOf(PropTypes.string),
+  socials: PropTypes.arrayOf(PropTypes.string),
+  newsletterPlaceholder: PropTypes.string,
+  onSubscribe: PropTypes.func,
+};

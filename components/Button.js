@@ -1,14 +1,15 @@
 'use client';
 
 import styled from 'styled-components';
+import PropTypes from 'prop-types';
 
 const StyledButton = styled.button`
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   font-weight: 600;
   border: none;
-  border-radius: ${({ $shape }) => 
-    $shape === 'rounded' ? '50px' : 
-    $shape === 'square' ? '4px' : 
+  border-radius: ${({ $shape }) =>
+    $shape === 'rounded' ? '50px' :
+    $shape === 'square' ? '4px' :
     '8px'};
   cursor: pointer;
   transition: all 0.25s ease;
@@ -16,7 +17,7 @@ const StyledButton = styled.button`
   align-items: center;
   justify-content: center;
   gap: 10px;
-  
+
   /* Size variants */
   ${({ $size }) => {
     switch ($size) {
@@ -41,7 +42,7 @@ const StyledButton = styled.button`
         `;
     }
   }}
-  
+
   /* Color variants */
   ${({ $variant }) => {
     switch ($variant) {
@@ -50,7 +51,7 @@ const StyledButton = styled.button`
           background: linear-gradient(135deg, #4361ee, #3a56d4);
           color: white;
           box-shadow: 0 4px 6px rgba(67, 97, 238, 0.3);
-          
+
           &:hover:not(:disabled) {
             transform: translateY(-3px);
             box-shadow: 0 6px 12px rgba(67, 97, 238, 0.4);
@@ -61,7 +62,7 @@ const StyledButton = styled.button`
           background-color: #7209b7;
           color: white;
           box-shadow: 0 4px 6px rgba(114, 9, 183, 0.3);
-          
+
           &:hover:not(:disabled) {
             background-color: #5a08a1;
             transform: translateY(-3px);
@@ -73,7 +74,7 @@ const StyledButton = styled.button`
           background-color: transparent;
           color: #4361ee;
           border: 2px solid #4361ee;
-          
+
           &:hover:not(:disabled) {
             background-color: rgba(67, 97, 238, 0.1);
             transform: translateY(-3px);
@@ -85,7 +86,7 @@ const StyledButton = styled.button`
           background-color: #f72585;
           color: white;
           box-shadow: 0 4px 6px rgba(247, 37, 133, 0.3);
-          
+
           &:hover:not(:disabled) {
             background-color: #d1144a;
             transform: translateY(-3px);
@@ -99,28 +100,28 @@ const StyledButton = styled.button`
         `;
     }
   }}
-  
+
   &:disabled {
     opacity: 0.6;
     cursor: not-allowed;
     transform: none !important;
     box-shadow: none !important;
   }
-  
+
   &:active:not(:disabled) {
     transform: translateY(0);
   }
 `;
 
-export default function Button({ 
+export default function Button({
   label,
   children,
-  variant = 'primary', 
-  size = 'medium', 
+  variant = 'primary',
+  size = 'medium',
   shape = 'default',
-  disabled = false, 
+  disabled = false,
   onClick = () => {},
-  ...props 
+  ...props
 }) {
   return (
     <StyledButton
@@ -135,3 +136,16 @@ export default function Button({
     </StyledButton>
   );
 }
+
+/* ===============================
+   PROP TYPES (DITARUH PALING BAWAH)
+   =============================== */
+Button.propTypes = {
+  label: PropTypes.string,
+  children: PropTypes.node,
+  variant: PropTypes.oneOf(['primary', 'secondary', 'outline', 'danger']),
+  size: PropTypes.oneOf(['small', 'medium', 'large']),
+  shape: PropTypes.oneOf(['default', 'rounded', 'square']),
+  disabled: PropTypes.bool,
+  onClick: PropTypes.func,
+};

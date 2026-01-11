@@ -2,19 +2,22 @@
 
 import styled from 'styled-components';
 import { useState } from 'react';
+import PropTypes from 'prop-types';
 
+/* ================= CONTAINER ================= */
 const SidebarContainer = styled.aside`
-  width: ${({ compact }) => (compact ? '80px' : '240px')};
+  width: ${({ $compact }) => ($compact ? '80px' : '240px')};
   background-color: #1f2937;
   color: white;
   padding: 20px;
   transition: width 0.3s ease;
 `;
 
+/* ================= TITLE ================= */
 const Title = styled.h2`
   font-size: 18px;
   margin-bottom: 20px;
-  display: ${({ compact }) => (compact ? 'none' : 'block')};
+  display: ${({ $compact }) => ($compact ? 'none' : 'block')};
 `;
 
 const SectionTitle = styled.h3`
@@ -24,6 +27,7 @@ const SectionTitle = styled.h3`
   margin: 16px 0 8px;
 `;
 
+/* ================= NAV ================= */
 const Nav = styled.nav`
   display: flex;
   flex-direction: column;
@@ -55,11 +59,12 @@ const ToggleButton = styled.button`
   margin-bottom: 16px;
 `;
 
+/* ================= COMPONENT ================= */
 export default function Sidebar({
   variant = 'default',
   title = 'Components',
 
-  /* NEW PROPS */
+  /* PROPS */
   items,
   groups,
   onSelect,
@@ -91,10 +96,10 @@ export default function Sidebar({
     },
   ];
 
-  /* VARIANT: COMPACT */
+  /* ================= VARIANT: COMPACT ================= */
   if (variant === 'compact') {
     return (
-      <SidebarContainer compact>
+      <SidebarContainer $compact>
         <Nav>
           <NavButton>🏠</NavButton>
           <NavButton>📦</NavButton>
@@ -104,7 +109,7 @@ export default function Sidebar({
     );
   }
 
-  /* VARIANT: GROUPED */
+  /* ================= VARIANT: GROUPED ================= */
   if (variant === 'grouped') {
     const groupedData = groups ?? defaultGroups;
 
@@ -126,15 +131,15 @@ export default function Sidebar({
     );
   }
 
-  /* VARIANT: COLLAPSIBLE */
+  /* ================= VARIANT: COLLAPSIBLE ================= */
   if (variant === 'collapsible') {
     return (
-      <SidebarContainer compact={collapsed}>
+      <SidebarContainer $compact={collapsed}>
         <ToggleButton onClick={() => setCollapsed(!collapsed)}>
           {collapsed ? '➡️' : '⬅️'}
         </ToggleButton>
 
-        <Title compact={collapsed}>{title}</Title>
+        <Title $compact={collapsed}>{title}</Title>
         <Nav>
           {(items ?? defaultItems).map((item, index) => (
             <NavButton key={index} onClick={() => handleSelect(item.key)}>
@@ -146,7 +151,7 @@ export default function Sidebar({
     );
   }
 
-  /* DEFAULT */
+  /* ================= DEFAULT ================= */
   return (
     <SidebarContainer>
       <Title>{title}</Title>
@@ -160,3 +165,23 @@ export default function Sidebar({
     </SidebarContainer>
   );
 }
+
+/* ================= PROPS VALIDATION ================= */
+Sidebar.propTypes = {
+  variant: PropTypes.oneOf(['default', 'compact', 'grouped', 'collapsible']),
+  title: PropTypes.string,
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      label: PropTypes.string.isRequired,
+      key: PropTypes.string.isRequired,
+    })
+  ),
+  groups: PropTypes.arrayOf(
+    PropTypes.shape({
+      title: PropTypes.string.isRequired,
+      items: PropTypes.arrayOf(PropTypes.string).isRequired,
+    })
+  ),
+  onSelect: PropTypes.func,
+  setActiveComponent: PropTypes.func,
+};
